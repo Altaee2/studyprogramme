@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>دفتر C++ | Classes & OOP</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2f;--panel2:#17243a;--card:#142137;--line:#263650;--text:#edf3fc;--muted:#aab8cc;--accent:#55d6be;--accent2:#7aa9ff;--gold:#f5c76a;--danger:#ff8383;--code:#091321;--shadow:0 18px 50px #0004;--radius:20px;--font:16px}
+[data-theme="light"]{--bg:#f2f6fb;--panel:#fff;--panel2:#f4f7fc;--card:#fff;--line:#dce5f0;--text:#172338;--muted:#5d6b80;--accent:#078e79;--accent2:#356fca;--gold:#a86a00;--danger:#c43e3e;--code:#101a2a;--shadow:0 15px 40px #29426312}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:var(--font);line-height:1.85;transition:background .2s,color .2s}button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:72px;position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:260px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071321;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 7px 22px #55d6be30}.brand strong{display:block;font-size:15px;line-height:1.3}.brand small{color:var(--muted);font-size:11px}.top-actions{margin-right:auto;display:flex;gap:8px;align-items:center}.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:8px 12px;min-height:40px}.icon-btn{width:42px;display:grid;place-items:center;font-size:18px}.soft-btn{font-size:13px}.icon-btn:hover,.soft-btn:hover{border-color:var(--accent);color:var(--accent)}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1600px;margin:auto;padding:24px}.sidebar{align-self:start;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.side-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em;margin:10px 10px 8px}.nav-item{width:100%;display:flex;align-items:center;gap:11px;text-align:right;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;font-size:13px;margin:3px 0;transition:.15s}.nav-item:hover{background:var(--panel2);color:var(--text)}.nav-item.active{background:color-mix(in srgb,var(--accent) 13%,var(--panel2));color:var(--accent);font-weight:700;box-shadow:inset -3px 0 var(--accent)}.nav-num{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);font-size:11px;color:var(--muted);flex:none}.nav-item.active .nav-num{background:var(--accent);color:#071321}.side-progress{margin-top:20px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:15px}.progress-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}.progress-track{height:7px;background:var(--line);border-radius:99px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s;border-radius:99px}.side-progress small{color:var(--muted);font-size:11px;display:block;margin-top:8px}
+main{min-width:0}.welcome{padding:28px 30px;border-radius:24px;background:linear-gradient(120deg,#14364a,#1b2e50 65%,#27345b);color:#f5fbff;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}.welcome:after{content:"C++";position:absolute;left:28px;top:-30px;font-size:130px;font-weight:900;color:#ffffff0b;direction:ltr}.welcome .eyebrow{color:#8debd9;font-size:12px;font-weight:800}.welcome h1{font-size:clamp(24px,3vw,37px);line-height:1.35;margin:8px 0}.welcome p{max-width:720px;color:#d5e4f5;margin:0;font-size:14px}.welcome-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tag{font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid #ffffff38;background:#ffffff12;color:#e8f6ff}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px}.crumb{font-size:12px;color:var(--muted)}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.search-wrap{position:relative;max-width:360px;flex:1}.search-wrap input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 38px 9px 12px;color:var(--text);outline:none;font-size:13px}.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.search-icon{position:absolute;right:13px;top:6px;color:var(--muted)}
+.lesson-card,.content-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,32px);box-shadow:var(--shadow)}.lesson-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}.lesson-kicker{font-size:11px;color:var(--accent);font-weight:800}.lesson-top h2{margin:3px 0 2px;font-size:clamp(23px,3vw,32px);line-height:1.4}.lesson-top p{color:var(--muted);margin:4px 0 0;font-size:13px}.complete-btn{white-space:nowrap;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:8px 13px;font-size:12px}.complete-btn.done{background:#123c35;color:#85efd9;border-color:#24695c}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.tab-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:8px 15px;border-radius:11px;font-size:12px}.tab-btn.active{background:var(--accent);color:#071b1a;border-color:var(--accent);font-weight:800}.tab-pane{display:none}.tab-pane.active{display:block}
+h3{font-size:19px;margin:28px 0 10px;color:var(--text)}h4{font-size:15px;margin:20px 0 8px;color:var(--accent2)}p{margin:10px 0}.muted{color:var(--muted)}.lead{font-size:16px;color:var(--muted)}.callout{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel2));border-radius:15px;padding:15px 18px;margin:16px 0}.callout strong{color:var(--accent)}.warning{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));background:color-mix(in srgb,var(--gold) 8%,var(--panel2))}.warning strong{color:var(--gold)}.definition{background:var(--panel2);border-right:4px solid var(--accent);border-radius:12px;padding:15px 18px;margin:18px 0}.definition .label{font-size:11px;color:var(--accent);font-weight:900}.definition .en{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:16px;line-height:1.7;margin-top:6px;color:var(--text)}.definition .ar{color:var(--muted);font-size:13px;margin-top:8px}
+.codebox{position:relative;background:var(--code);border:1px solid #34445b;border-radius:14px;margin:14px 0 18px;overflow:hidden;direction:ltr}.code-head{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;background:#ffffff09;color:#9eb0c8;font:11px Tahoma,Arial,sans-serif;direction:rtl}.copy-btn{background:#ffffff12;border:1px solid #ffffff20;color:#d6e5f7;border-radius:8px;padding:3px 9px;font-size:11px}.copy-btn:hover{background:#55d6be;color:#071321}.codebox pre{margin:0;padding:16px;overflow:auto;color:#e4edf9;font:13px/1.75 Consolas,"Courier New",monospace;text-align:left;white-space:pre;tab-size:4}.inline-code{direction:ltr;display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0px 6px;color:var(--accent2);font: .92em Consolas,monospace}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini-card{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:15px}.mini-card h4{margin:0 0 6px}.mini-card p{font-size:13px;color:var(--muted);margin:0}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;margin:15px 0}table{border-collapse:collapse;width:100%;min-width:440px;font-size:13px}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--panel2);color:var(--accent);font-weight:800}tr:last-child td{border-bottom:0}.ltr{direction:ltr;text-align:left}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{position:relative;padding:0 45px 18px 0;color:var(--muted)}.steps li:before{counter-increment:step;content:counter(step);position:absolute;right:0;top:0;width:29px;height:29px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800}.steps b{color:var(--text)}
+.quiz-item{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}.quiz-q{font-weight:800;margin:0 0 12px}.options{display:grid;gap:8px}.option{width:100%;text-align:right;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 12px;border-radius:10px;font-size:13px}.option:hover{border-color:var(--accent)}.option.correct{background:#103c32;border-color:#2a9479;color:#a1f3df}.option.wrong{background:#472427;border-color:#b95858;color:#ffd0d0}.feedback{font-size:12px;margin-top:10px;color:var(--muted);min-height:20px}.quiz-score{padding:13px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin-top:15px;font-size:13px}.flash-wrap{max-width:650px;margin:auto}.flashcard{height:230px;perspective:1000px;cursor:pointer}.flash-inner{width:100%;height:100%;position:relative;transition:transform .55s;transform-style:preserve-3d}.flashcard.flipped .flash-inner{transform:rotateY(180deg)}.flash-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel2);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;flex-direction:column}.flash-face small{color:var(--accent);font-size:11px;font-weight:800}.flash-face strong{font-size:21px;line-height:1.6}.flash-back{transform:rotateY(180deg);background:color-mix(in srgb,var(--accent) 9%,var(--panel2))}.flash-back strong{font-size:16px}.flash-actions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}.flash-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 15px}.flash-counter{color:var(--muted);font-size:12px}
+.notes{width:100%;min-height:115px;resize:vertical;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px;outline:none;font-size:13px}.notes:focus{border-color:var(--accent)}.note-status{color:var(--muted);font-size:11px;margin-top:6px}.lesson-footer{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}.nav-btn{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:9px 14px;font-size:12px}.nav-btn:disabled{opacity:.35;cursor:not-allowed}.summary-list{display:grid;gap:10px}.summary-row{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.summary-row b{min-width:145px;color:var(--accent);font-size:13px}.summary-row span{font-size:13px;color:var(--muted)}
+.overlay{display:none}.toast{position:fixed;bottom:22px;left:22px;z-index:100;background:var(--accent);color:#06201b;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;display:none}.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0 5px}
+@media(max-width:980px){.app{grid-template-columns:245px minmax(0,1fr);gap:15px;padding:16px}.brand{min-width:215px}}
+@media(max-width:760px){.topbar{height:62px;padding:0 12px}.brand{min-width:0}.brand small{display:none}.top-actions{gap:5px}.soft-btn.hide-mobile{display:none}.app{display:block;padding:12px}.sidebar{position:fixed;z-index:70;top:70px;right:10px;bottom:10px;width:min(310px,calc(100vw - 30px));max-height:none;transform:translateX(115%);transition:transform .25s;border-radius:18px}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:62px 0 0;background:#0008;z-index:60}.welcome{padding:22px 20px}.welcome:after{font-size:80px;top:-5px;left:10px}.toolbar{align-items:flex-start;flex-direction:column}.toolbar-actions{width:100%}.search-wrap{max-width:none;width:100%}.lesson-top{flex-direction:column}.complete-btn{align-self:flex-start}.grid2{grid-template-columns:1fr}.lesson-card{padding:18px}.lesson-footer{flex-wrap:wrap}.lesson-footer button{flex:1}.summary-row{display:block}.summary-row b{display:block;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+  <div class="brand"><div class="brandmark">C++</div><div><strong>دفتر البرمجة</strong><small>Classes & Object-Oriented Programming</small></div></div>
+  <div class="top-actions">
+    <button class="soft-btn hide-mobile" id="fontDown" title="تصغير الخط">A−</button>
+    <button class="soft-btn hide-mobile" id="fontUp" title="تكبير الخط">A+</button>
+    <button class="icon-btn" id="themeBtn" title="تبديل المظهر">☼</button>
+    <button class="icon-btn" id="printBtn" title="طباعة الدرس">⎙</button>
+  </div>
+</header>
+<div class="overlay" id="overlay"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">ابدأ من هنا</div>
+  <button class="nav-item active" data-id="intro"><span class="nav-num">⌂</span> مقدمة وخريطة الدراسة</button>
+  <div class="side-title">المفاهيم الأساسية</div>
+  <div id="lessonNav"></div>
+  <div class="side-title">المراجعة</div>
+  <button class="nav-item" data-id="summary"><span class="nav-num">✓</span> ملخص قبل الامتحان</button>
+  <button class="nav-item" data-id="glossary"><span class="nav-num">Aa</span> قاموس المصطلحات</button>
+  <div class="side-progress"><div class="progress-head"><b>إنجازك بالدراسة</b><span id="progressText">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressDetail">أكمل الدروس حتى يظهر تقدمك هنا.</small></div>
+</aside>
+<main>
+  <section class="welcome" id="welcome">
+    <div class="eyebrow">دليلك التفاعلي لمادة C++</div>
+    <h1>افهم الـ Classes، مو بس تحفظها.</h1>
+    <p>شرح عربي خطوة بخطوة، أمثلة C++ قابلة للنسخ، تعريفات إنكليزية للحفظ، اختبارات قصيرة وبطاقات مراجعة. كل المحتوى يعمل محلياً بدون إنترنت بعد فتح الصفحة.</p>
+    <div class="welcome-tags"><span class="tag">شرح عربي + مصطلحات English</span><span class="tag">أمثلة محلولة</span><span class="tag">اختبارات فورية</span><span class="tag">حفظ التقدم والملاحظات</span></div>
+  </section>
+  <div class="toolbar"><div class="crumb" id="crumb">الرئيسية / خريطة الدراسة</div><div class="toolbar-actions"><div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن موضوع أو مصطلح..." autocomplete="off"></div><button class="soft-btn" id="resetProgress">إعادة ضبط التقدم</button></div></div>
+  <section class="lesson-card" id="mainCard">
+    <div class="lesson-top"><div><div class="lesson-kicker" id="lessonKicker">خريطة الدراسة</div><h2 id="lessonTitle">أهلاً بك في دفتر C++</h2><p id="lessonSubtitle">اختر موضوعاً من القائمة وابدأ التعلم.</p></div><button class="complete-btn" id="completeBtn" style="display:none">✓ علّمت الدرس كمكتمل</button></div>
+    <div class="tabs" id="tabs" style="display:none"><button class="tab-btn active" data-tab="explain">الشرح</button><button class="tab-btn" data-tab="quiz">اختبر نفسك</button><button class="tab-btn" data-tab="cards">بطاقات المراجعة</button><button class="tab-btn" data-tab="notes">ملاحظاتي</button></div>
+    <div class="tab-pane active" id="explainPane"></div>
+    <div class="tab-pane" id="quizPane"></div>
+    <div class="tab-pane" id="cardsPane"></div>
+    <div class="tab-pane" id="notesPane"></div>
+    <div class="lesson-footer" id="lessonFooter" style="display:none"><button class="nav-btn" id="prevBtn">→ الدرس السابق</button><button class="nav-btn" id="nextBtn">الدرس التالي ←</button></div>
+  </section>
+  <div class="footer">إعداد دراسي تفاعلي لمواضيع C++ · يمكنك حفظ الصفحة على جهازك وفتحها دون اتصال.</div>
+</main>
+</div>
+<div class="toast" id="toast">تم النسخ</div>
+<script>
+const lessons = [
+{id:'constructors',title:'Constructors و Overloading',subtitle:'فهم الـ Constructor وأنواعه وكيفية تحميل أكثر من Constructor داخل الكلاس.',html:`
+<h3>شنو هو الـ Constructor؟</h3>
+<p>الـ <b>Constructor</b> دالة خاصة داخل الـ Class، اسمها نفس اسم الكلاس، وما إلها نوع إرجاع (حتى <span class="inline-code">void</span> ما نكتب). يتم استدعاؤها تلقائياً عند إنشاء Object، وغالباً نستخدمها لتهيئة بياناته.</p>
+<div class="codebox"><div class="code-head"><span>مثال: Constructor يستقبل قيمتين</span><button class="copy-btn">نسخ الكود</button></div><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class CRectangle {
+    int width, height;
+public:
+    CRectangle(int a, int b) {
+        width = a;
+        height = b;
+    }
+
+    int area() {
+        return width * height;
+    }
+};
+
+int main() {
+    CRectangle rect(3, 4);
+    cout &lt;&lt; rect.area(); // 12
+    return 0;
+}</code></pre></div>
+<div class="callout"><strong>تذكّر:</strong> نكتب <span class="inline-code">CRectangle rect(3, 4);</span> حتى ننشئ الكائن ونمرر القيم إلى الـ Constructor.</div>
+<h3>أنواع الـ Constructors الظاهرة في موضوعنا</h3>
+<div class="grid2"><div class="mini-card"><h4>Default Constructor</h4><p>لا يستقبل أي Arguments، مثل <span class="inline-code">CVector()</span>.</p></div><div class="mini-card"><h4>Parameterized Constructor</h4><p>يستقبل Parameters حتى يهيّئ بيانات الكائن، مثل <span class="inline-code">CVector(int, int)</span>.</p></div><div class="mini-card"><h4>Copy Constructor</h4><p>ينشئ Object جديداً بالاعتماد على Object موجود، مثل <span class="inline-code">CVector(const CVector&amp;)</span>.</p></div><div class="mini-card"><h4>Overloaded Constructors</h4><p>أكثر من Constructor بالاسم نفسه داخل الكلاس، لكن بتواقيع Parameters مختلفة.</p></div></div>
+<h3>Overloading Constructors</h3>
+<p>يعني نكتب أكثر من Constructor داخل نفس الـ Class. كل واحد يختلف عن الثاني بعدد الـ Parameters أو أنواعها أو ترتيب أنواعها. وعند إنشاء Object يختار الـ Compiler الـ Constructor المطابق للـ Arguments.</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">Constructor overloading is defining more than one constructor in the same class with the same name but different parameter lists. The compiler selects the matching constructor based on the arguments passed.</div><div class="ar">الترجمة: تعريف أكثر من Constructor داخل الكلاس نفسه بالاسم ذاته، مع اختلاف قائمة المعاملات، ويختار المترجم المناسب حسب القيم المرسلة.</div></div>
+<div class="codebox"><div class="code-head"><span>مثال من فكرة المحاضرة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CRectangle {
+    int width, height;
+public:
+    CRectangle() {
+        width = 5;
+        height = 5;
+    }
+
+    CRectangle(int a, int b) {
+        width = a;
+        height = b;
+    }
+
+    int area() {
+        return width * height;
+    }
+};
+
+int main() {
+    CRectangle rect(3, 4); // يستدعي Constructor بمعاملين
+    CRectangle rectb;      // يستدعي Default Constructor
+    cout &lt;&lt; rect.area();  // 12
+    cout &lt;&lt; rectb.area(); // 25
+}</code></pre></div>
+<h3>نقطة امتحانية مهمة جداً</h3>
+<p>إذا لم تعرّف أي Constructor داخل الكلاس، يوفّر الـ Compiler عادةً Default Constructor بدون Parameters. لكن إذا عرّفت Constructor بنفسك (مثلاً يستقبل معاملين)، فلن يوفّر المترجم تلقائياً Default Constructor بدون معاملات. إذا تحتاج <span class="inline-code">CExample ex;</span> لازم تعرّف Constructor بدون Parameters بنفسك.</p>
+<div class="callout warning"><strong>لا تخلط بين اثنين:</strong> الـ Default Constructor قد يكون مولّداً من الـ Compiler، أو قد تكتبه أنت بدون Parameters. وجود Constructor مكتوب منك لا يمنعك من كتابة Default Constructor؛ لكنه يمنع الاعتماد على النسخة التلقائية التي كان سيولّدها المترجم.</div>
+<h3>Copy Constructor باختصار</h3>
+<div class="codebox"><div class="code-head"><span>الصيغة والاستخدام</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CVector {
+public:
+    int x, y;
+    CVector(int a, int b) : x(a), y(b) {}
+
+    CVector(const CVector&amp; other) {
+        x = other.x;
+        y = other.y;
+    }
+};
+
+CVector a(2, 3);
+CVector b(a);       // Copy Constructor
+CVector c = a;      // Copy Constructor أيضاً</code></pre></div>
+<p>انتبه للفرق: <span class="inline-code">CVector b(a);</span> ينشئ كائناً جديداً من a. أما <span class="inline-code">b = a;</span> عندما يكون b موجوداً مسبقاً فهي عملية Assignment وليست Copy Construction.</p>
+`,quiz:[['ما الذي يميز Constructor؟',['اسمه نفس اسم الكلاس ولا يملك نوع إرجاع','يجب أن يرجع int','يُستدعى يدوياً فقط'],0,'الـ Constructor اسمه يطابق اسم الكلاس ولا نكتب له نوع إرجاع.'],['متى يحدث Constructor Overloading؟',['عند تغيير اسم الكلاس','عند تعريف أكثر من Constructor بقوائم Parameters مختلفة','عند كتابة دالة واحدة فقط'],1,'الاختلاف يكون في قائمة المعاملات: العدد أو النوع أو الترتيب.'],['إذا عرّفنا CExample(int, int) فقط، هل CExample x; صحيح تلقائياً؟',['نعم دائماً','لا، نحتاج Constructor بدون معاملات','نعم إذا أضفنا cout'],1,'وجود Constructor مخصص يمنع توليد Default Constructor التلقائي.'],['أي سطر يستدعي Copy Constructor؟',['b = a بعد إنشاء b مسبقاً','CVector b(a);','a.area()'],1,'هنا يتم إنشاء b جديداً من بيانات a.']],cards:[['Constructor','دالة خاصة تُستدعى تلقائياً عند إنشاء Object.'],['Default Constructor','Constructor لا يستقبل Parameters.'],['Parameterized Constructor','Constructor يستقبل Parameters لتهيئة الكائن.'],['Constructor Overloading','أكثر من Constructor بالاسم نفسه مع قوائم Parameters مختلفة.'],['Copy Constructor','Constructor ينشئ كائناً جديداً اعتماداً على كائن آخر.']]},
+{id:'pointers',title:'Pointers to Classes',subtitle:'شلون المؤشر يشير إلى Object؟ ومتى نستخدم النقطة والسهم؟',html:`
+<h3>الفكرة من البداية</h3><p>الـ Pointer متغير يخزّن عنوان موقع بالذاكرة. مثلما نكتب <span class="inline-code">int *p</span> لمؤشر إلى int، نكدر نكتب مؤشر إلى Object من Class باستخدام اسم الكلاس كنوع.</p>
+<div class="codebox"><div class="code-head"><span>تعريف Pointer إلى Class</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CRectangle {
+public:
+    int width, height;
+    int area() { return width * height; }
+};
+
+CRectangle *prect; // pointer to a CRectangle object</code></pre></div>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">A pointer to a class is a pointer that stores the address of an object of that class and can be used to access the object's members.</div><div class="ar">مؤشر يخزّن عنوان Object من ذلك الكلاس ويُستخدم للوصول إلى أعضاء الكائن.</div></div>
+<h3>النقطة . والسهم -&gt;</h3><div class="table-wrap"><table><thead><tr><th>الحالة</th><th>طريقة الوصول</th><th>المثال</th></tr></thead><tbody><tr><td>Object عادي</td><td>النقطة <span class="inline-code">.</span></td><td class="ltr">rect.area()</td></tr><tr><td>Pointer إلى Object</td><td>السهم <span class="inline-code">-&gt;</span></td><td class="ltr">p-&gt;area()</td></tr><tr><td>فك المؤشر ثم النقطة</td><td><span class="inline-code">(*p).</span></td><td class="ltr">(*p).area()</td></tr></tbody></table></div>
+<p>التعبيران التاليان متكافئان:</p><div class="codebox"><div class="code-head"><span>Arrow operator</span><button class="copy-btn">نسخ الكود</button></div><pre><code>p-&gt;area();
+(*p).area();</code></pre></div><p>الأقواس مهمة في <span class="inline-code">(*p).area()</span> لأن الوصول إلى العضو يجب أن يتم على الكائن الذي نتج من فك المؤشر.</p>
+<h3>مثال عملي متكامل</h3><div class="codebox"><div class="code-head"><span>Object عادي + Pointer</span><button class="copy-btn">نسخ الكود</button></div><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class CRectangle {
+public:
+    int width, height;
+    void set_values(int a, int b) {
+        width = a;
+        height = b;
+    }
+    int area() { return width * height; }
+};
+
+int main() {
+    CRectangle rect;
+    CRectangle *p = &amp;rect;
+
+    p-&gt;set_values(3, 4);
+    cout &lt;&lt; rect.area(); // 12
+    return 0;
+}</code></pre></div>
+<p>المؤشر p يشير إلى rect، لذلك أي تعديل من خلال <span class="inline-code">p-&gt;set_values(3,4)</span> يغيّر بيانات نفس الكائن rect.</p>
+<h3>المؤشرات مع new و delete</h3><div class="codebox"><div class="code-head"><span>حجز Object ديناميكياً</span><button class="copy-btn">نسخ الكود</button></div><pre><code>CRectangle *b = new CRectangle;
+b-&gt;set_values(3, 4);
+cout &lt;&lt; b-&gt;area();
+delete b; // لأننا حجزنا Object واحداً
+
+CRectangle *arr = new CRectangle[2];
+arr[0].set_values(5, 6);
+arr[1].set_values(7, 8);
+delete[] arr; // لأننا حجزنا مصفوفة</code></pre></div>
+<div class="callout warning"><strong>قاعدة ذهبية:</strong> كل <span class="inline-code">new</span> لمفرد يقابله <span class="inline-code">delete</span>، وكل <span class="inline-code">new[]</span> لمصفوفة يقابله <span class="inline-code">delete[]</span>. لا تحذف Pointer يشير إلى Object عادي لم يُحجز بـ new.</div>
+<h3>قراءة رموز المؤشرات</h3><div class="table-wrap"><table><thead><tr><th>التعبير</th><th>المعنى</th></tr></thead><tbody><tr><td class="ltr">*p</td><td>الكائن أو القيمة التي يشير إليها p (حسب نوع المؤشر).</td></tr><tr><td class="ltr">&amp;x</td><td>عنوان x في الذاكرة.</td></tr><tr><td class="ltr">p-&gt;y</td><td>العضو y في الكائن الذي يشير إليه p.</td></tr><tr><td class="ltr">(*p).y</td><td>نفس معنى p-&gt;y.</td></tr><tr><td class="ltr">p[0], p[1]</td><td>العنصر الأول والثاني إذا كان p يشير إلى بداية مصفوفة.</td></tr></tbody></table></div>
+`,quiz:[['إذا كان p مؤشراً إلى Object، شنو الطريقة الصحيحة لاستدعاء area؟',['p.area()','p-&gt;area()','&p.area()'],1,'نستخدم السهم مع Pointer إلى Object.'],['أي تعبير مكافئ لـ p-&gt;show()؟',['(*p).show()','*p.show()','&p.show()'],0,'نفك المؤشر أولاً ثم نستخدم النقطة.'],['إذا حجزنا مصفوفة بـ new CRectangle[3]، شنو التحرير الصحيح؟',['delete p','delete[] p','free(p)'],1,'المصفوفة المحجوزة بـ new[] تحتاج delete[].']],cards:[['Pointer to Class','مؤشر يخزن عنوان Object من نوع Class.'],['-&gt;','الوصول إلى عضو من خلال Pointer.'],['(*p).member','طريقة مكافئة لـ p-&gt;member.'],['new[] / delete[]','حجز مصفوفة ديناميكياً ثم تحريرها.']]},
+{id:'struct-union',title:'class و struct و union',subtitle:'الفروقات الأساسية في الوصول الافتراضي ومشاركة الذاكرة.',html:`
+<h3>أولاً: class و struct</h3><p>في C++ يمكن تعريف أنواع تحتوي Data Members وMember Functions باستخدام <span class="inline-code">class</span> أو <span class="inline-code">struct</span>. هما متشابهان جداً، والفرق الافتراضي الأساسي هو مستوى الوصول.</p>
+<div class="grid2"><div class="mini-card"><h4>class</h4><p>الأعضاء تكون <b>private</b> افتراضياً إذا لم نكتب محدد وصول.</p></div><div class="mini-card"><h4>struct</h4><p>الأعضاء تكون <b>public</b> افتراضياً إذا لم نكتب محدد وصول.</p></div></div>
+<div class="codebox"><div class="code-head"><span>مثال يوضح Default Access</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class A {
+    int x; // private by default
+};
+
+struct B {
+    int x; // public by default
+};
+
+int main() {
+    B obj;
+    obj.x = 10; // صحيح: x public
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>المقارنة</th><th>class</th><th>struct</th></tr></thead><tbody><tr><td>Default access للأعضاء</td><td>Private</td><td>Public</td></tr><tr><td>Data Members</td><td>نعم</td><td>نعم</td></tr><tr><td>Member Functions</td><td>نعم</td><td>نعم</td></tr><tr><td>Constructors</td><td>نعم</td><td>نعم</td></tr></tbody></table></div>
+<h3>ثانياً: union</h3><p>الـ <span class="inline-code">union</span> نوع مستخدم لتعريفه مثل class وstruct، لكن أعضاء البيانات فيه يشتركون في مساحة الذاكرة نفسها. لذلك صُمّم لتخزين قيمة عضو واحد نشط في كل مرة، وليس للاحتفاظ بقيم مستقلة لكل الأعضاء في الوقت نفسه.</p>
+<div class="codebox"><div class="code-head"><span>مثال Union</span><button class="copy-btn">نسخ الكود</button></div><pre><code>union Data {
+    int i;
+    float f;
+    char ch;
+};
+
+int main() {
+    Data value;
+    value.i = 10;   // العضو النشط i
+    value.f = 3.5;  // أصبح f هو العضو النشط
+}</code></pre></div>
+<p>الـ Union أيضاً يمكن أن يحتوي على دوال أعضاء في C++، ومستوى الوصول الافتراضي لأعضائه هو <b>public</b>.</p>
+<div class="definition"><div class="label">تعريف للحفظ · Struct</div><div class="en">A struct is a user-defined type similar to a class, but its members are public by default.</div><div class="ar">الـ Struct نوع يعرّفه المستخدم ويشبه الـ Class، لكن أعضاءه Public افتراضياً.</div></div>
+<div class="definition"><div class="label">تعريف للحفظ · Union</div><div class="en">A union is a user-defined type whose data members share the same memory location; only one data member is active at a time.</div><div class="ar">الـ Union نوع تتشارك أعضاؤه مساحة الذاكرة نفسها، ويكون عضو بيانات واحد فقط نشطاً في الوقت نفسه.</div></div>
+<div class="callout"><strong>للامتحان:</strong> احفظ الفرق المباشر: <span class="inline-code">class → private</span>، <span class="inline-code">struct → public</span>، و<span class="inline-code">union → shared memory</span>.</div>
+`,quiz:[['ما هو Default Access داخل class؟',['Public','Private','Protected'],1,'أعضاء class تكون private افتراضياً.'],['ما هو Default Access داخل struct؟',['Public','Private','Protected'],0,'أعضاء struct تكون public افتراضياً.'],['ما الميزة الأساسية للـ union؟',['كل عضو له مساحة مستقلة','أعضاؤه يتشاركون مساحة الذاكرة','لا يمكن أن يحتوي دوالاً'],1,'أعضاء البيانات في union تتشارك نفس مساحة الذاكرة.']],cards:[['class','أعضاؤه private افتراضياً.'],['struct','أعضاؤه public افتراضياً.'],['union','أعضاء البيانات تشترك بموقع الذاكرة.'],['الفرق الأساسي','Default access: class private، struct وunion public.']]},
+{id:'operator-overloading',title:'Operator Overloading',subtitle:'تعريف العمليات مثل + و - حتى تعمل مع Objects من الكلاسات.',html:`
+<h3>ليش نحتاج Operator Overloading؟</h3><p>الـ C++ تعرف مسبقاً شلون تجمع أعداداً مثل <span class="inline-code">int</span> و<span class="inline-code">float</span>. لكن إذا أنشأنا كائنات من Class خاص بنا، فالمترجم لا يعرف تلقائياً شنو معنى جمع كائنين من هذا النوع. نستخدم Operator Overloading حتى نعرّف سلوك العملية للكائنات.</p>
+<div class="codebox"><div class="code-head"><span>جمع أعداد عادية</span><button class="copy-btn">نسخ الكود</button></div><pre><code>int a = 3, b = 4;
+int c = a + b; // مفهوم للمترجم</code></pre></div>
+<p>أما <span class="inline-code">c = a + b;</span> عندما تكون a وb كائنين من Class خاص، فنحتاج تعريفاً للـ operator +.</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">Operator overloading is a C++ feature that allows operators to perform operations with objects of user-defined classes.</div><div class="ar">ميزة في C++ تسمح للمعاملات بتنفيذ عمليات على Objects من الكلاسات التي يعرّفها المستخدم.</div></div>
+<h3>صيغة Operator Function</h3><div class="codebox"><div class="code-head"><span>الصيغة العامة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>return_type operator symbol (parameters) {
+    // statements
+}</code></pre></div>
+<p>مثلاً <span class="inline-code">CVector operator+(CVector param)</span> تعني دالة اسمها operator+، ترجع CVector وتستقبل كائناً من نوع CVector.</p>
+<h3>مثال المحاضرة: جمع متجهين</h3><p>كل Vector يحتوي إحداثيين x وy. نجمع x مع x وy مع y. إذا كان الأول (3,1) والثاني (1,2)، فالناتج (4,3).</p>
+<div class="codebox"><div class="code-head"><span>مثال كامل قابل للتشغيل</span><button class="copy-btn">نسخ الكود</button></div><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class CVector {
+public:
+    int x, y;
+
+    CVector() : x(0), y(0) {}
+    CVector(int a, int b) : x(a), y(b) {}
+
+    CVector operator+(const CVector&amp; param) const {
+        CVector temp;
+        temp.x = x + param.x;
+        temp.y = y + param.y;
+        return temp;
+    }
+};
+
+int main() {
+    CVector a(3, 1);
+    CVector b(1, 2);
+    CVector c;
+
+    c = a + b;
+    cout &lt;&lt; c.x &lt;&lt; "," &lt;&lt; c.y; // 4,3
+    return 0;
+}</code></pre></div>
+<h4>شلون نفهم a + b؟</h4><ol class="steps"><li><b>الاستدعاء:</b> لأن + معرّف كـ Member Function، فإن <span class="inline-code">a + b</span> تكافئ <span class="inline-code">a.operator+(b)</span>.</li><li><b>الجمع:</b> x للكائن a يضاف إلى x للكائن b، وكذلك y.</li><li><b>إرجاع النتيجة:</b> الدالة ترجع الكائن temp، ثم تُسند النتيجة إلى c.</li></ol>
+<div class="callout"><strong>احسبها:</strong> <span class="inline-code">temp.x = 3 + 1 = 4</span> و<span class="inline-code">temp.y = 1 + 2 = 3</span>. لذلك الناتج <span class="inline-code">4,3</span>.</div>
+<h3>طريقتان لتحميل Operators</h3><div class="grid2"><div class="mini-card"><h4>Member Function</h4><p>تُعرّف الدالة كعضو داخل الكلاس، مثل <span class="inline-code">a.operator+(b)</span>.</p></div><div class="mini-card"><h4>Non-member / Global Function</h4><p>تُعرّف الدالة خارج الكلاس، وقد تُعلن Friend إذا احتاجت الوصول إلى private أو protected.</p></div></div>
+<div class="callout warning"><strong>تنبيه:</strong> تحميل Operator لا يغيّر طريقة عمله مع الأنواع الأساسية، بل يحدد سلوكه مع نوعك المعرّف. ولا يمكنك اختراع رمز Operator جديد؛ تختار من المعاملات المسموح تحميلها في C++.</div>
+<h3>أمثلة على Operators قابلة للتحميل</h3><div class="table-wrap"><table><thead><tr><th>المعامل</th><th>المعنى</th><th>المعامل</th><th>المعنى</th></tr></thead><tbody><tr><td class="ltr">+</td><td>جمع</td><td class="ltr">-</td><td>طرح</td></tr><tr><td class="ltr">*</td><td>ضرب</td><td class="ltr">/</td><td>قسمة</td></tr><tr><td class="ltr">==</td><td>مساواة</td><td class="ltr">!=</td><td>عدم مساواة</td></tr><tr><td class="ltr">&lt;</td><td>أصغر من</td><td class="ltr">&gt;</td><td>أكبر من</td></tr><tr><td class="ltr">++</td><td>زيادة واحد</td><td class="ltr">--</td><td>نقصان واحد</td></tr><tr><td class="ltr">=</td><td>إسناد</td><td class="ltr">[]</td><td>فهرسة</td></tr><tr><td class="ltr">()</td><td>استدعاء كدالة</td><td class="ltr">-&gt;</td><td>الوصول عبر Pointer</td></tr></tbody></table></div>
+`,quiz:[['لماذا نحتاج Operator Overloading؟',['حتى يعرف المترجم معنى العمليات مع Objects من نوعنا','حتى نغيّر اسم الكلاس','حتى نحذف الـ Constructor'],0,'نعرّف سلوك العامل مع Objects من الأنواع التي نعرّفها.'],['إذا كانت + Member Operator Function، فإن a + b تكافئ:',['b.operator+(a)','a.operator+(b)','a + operator(b)'],1,'الكائن الموجود يسار + هو الذي يستدعي Member Function.'],['ما ناتج جمع (3,1) و(1,2) حسب مثال CVector؟',['(3,2)','(4,3)','(4,2)'],1,'نجمع الإحداثيين المناظرين: (3+1, 1+2).'],['ما الطريقتان الشائعتان لتحميل Operator؟',['Constructor وDestructor','Member وNon-member/Global Function','Pointer وReference'],1,'يمكن أن يكون التحميل بدالة عضو أو دالة غير عضو.']],cards:[['Operator Overloading','تعريف سلوك Operators مع Objects من كلاس يعرّفه المستخدم.'],['operator+','دالة خاصة لتعريف سلوك + مع النوع الذي نحدده.'],['Member overload','a + b تعادل a.operator+(b) في هذا المثال.'],['Global overload','دالة خارج الكلاس ويمكن إعلانها friend عند الحاجة.']]},
+{id:'this',title:'The keyword this',subtitle:'مؤشر الكائن الحالي، والفرق بين this و *this.',html:`
+<h3>ما معنى this؟</h3><p>الكلمة <span class="inline-code">this</span> تمثل Pointer إلى الـ Object الحالي، أي الكائن الذي يجري تنفيذ إحدى دواله العضوية غير الثابتة (non-static member functions).</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">The keyword this is a pointer to the object whose non-static member function is being executed.</div><div class="ar">الكلمة this هي مؤشر إلى الكائن الذي يتم تنفيذ دالته العضوية غير الثابتة حالياً.</div></div>
+<h3>مثال يوضح الحاجة إلى this</h3><div class="codebox"><div class="code-head"><span>تمييز عضو الكلاس عن Parameter</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class Student {
+public:
+    int age;
+
+    void setAge(int age) {
+        this-&gt;age = age;
+    }
+};</code></pre></div>
+<p>لاحظ أن اسم الـ Parameter واسم عضو الكلاس كلاهما age. لذلك:</p><ul><li><span class="inline-code">this-&gt;age</span> هو عضو الكلاس الخاص بالكائن الحالي.</li><li><span class="inline-code">age</span> وحدها هي قيمة الـ Parameter المرسلة للدالة.</li></ul>
+<h3>كيف نستخدم this للمقارنة؟</h3><div class="codebox"><div class="code-head"><span>فكرة مثال المحاضرة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CDummy {
+public:
+    bool isSame(CDummy&amp; param) {
+        if (&amp;param == this)
+            return true;
+        else
+            return false;
+    }
+};
+
+int main() {
+    CDummy a, b;
+    cout &lt;&lt; a.isSame(a); // true
+    cout &lt;&lt; a.isSame(b); // false
+}</code></pre></div>
+<p>داخل استدعاء <span class="inline-code">a.isSame(a)</span>، يكون this عنوان a، و<span class="inline-code">&amp;param</span> أيضاً عنوان a، فيتساويان. أما عند تمرير b فالعنوانان مختلفان.</p>
+<h3>الفرق بين this و *this</h3><div class="grid2"><div class="mini-card"><h4>this</h4><p>Pointer إلى الكائن الحالي (عنوانه).</p></div><div class="mini-card"><h4>*this</h4><p>الكائن الحالي نفسه بعد فك المؤشر.</p></div></div>
+<div class="codebox"><div class="code-head"><span>مثال return *this</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class Counter {
+public:
+    int value = 0;
+
+    Counter&amp; increase() {
+        value++;
+        return *this;
+    }
+};</code></pre></div>
+<p>لاحظ أن نوع الإرجاع <span class="inline-code">Counter&amp;</span> هو Reference إلى الكائن، و<span class="inline-code">return *this;</span> يرجع الكائن الحالي نفسه بالمرجع.</p>
+<div class="callout warning"><strong>معلومة:</strong> لا يتوفر this داخل Static Member Function؛ لأنها لا تعمل على Object معيّن، بل ترتبط بالكلاس نفسه.</div>
+`,quiz:[['إلى ماذا يشير this؟',['إلى الكلاس نفسه دائماً','إلى الكائن الحالي','إلى أول متغير في البرنامج'],1,'this هو Pointer إلى الكائن الحالي الذي تنفذ دالته.'],['ما معنى *this؟',['عنوان الكائن','الكائن الحالي نفسه','نسخة من الكلاس'],1,'فك المؤشر this يعطينا الكائن الحالي.'],['في this-&gt;age، ماذا يمثل age بعد السهم؟',['Parameter فقط','عضو الكلاس للكائن الحالي','اسم الكلاس'],1,'السهم يصل إلى عضو الكائن الذي يشير إليه this.'],['هل يمكن استخدام this داخل Static Member Function؟',['نعم دائماً','لا','فقط إذا كانت private'],1,'الدالة static لا ترتبط بكائن محدد.']],cards:[['this','Pointer إلى الكائن الحالي.'],['*this','الكائن الحالي نفسه بعد فك المؤشر.'],['this-&gt;member','الوصول إلى عضو الكائن الحالي.'],['Static function','لا تمتلك this لأنها غير مرتبطة بكائن محدد.']]},
+{id:'assignment',title:'Assignment Operator (=)',subtitle:'نسخ بيانات Object موجود إلى Object آخر باستخدام operator=.',html:`
+<h3>ما وظيفة Assignment Operator؟</h3><p>المعامل <span class="inline-code">=</span> يستخدم لإسناد قيمة أو بيانات Object إلى Object آخر. في الكلاسات، يوفر C++ عادةً Assignment Operator افتراضياً ينسخ أعضاء الكائن واحداً واحداً (member-wise assignment). ويمكننا كتابة نسخة خاصة إذا احتجنا سلوكاً مختلفاً.</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">The assignment operator (=) assigns the data of one existing object to another existing object.</div><div class="ar">معامل الإسناد ينسخ بيانات كائن موجود إلى كائن آخر موجود.</div></div>
+<h3>مثال بسيط</h3><div class="codebox"><div class="code-head"><span>إسناد Object إلى Object</span><button class="copy-btn">نسخ الكود</button></div><pre><code>CVector a(2, 3);
+CVector b(0, 0);
+
+b = a; // assignment operator</code></pre></div>
+<p>هنا b موجود مسبقاً، ثم ننسخ إليه بيانات a. هذا يختلف عن <span class="inline-code">CVector b = a;</span> التي تنشئ b اعتماداً على a وتستدعي Copy Constructor.</p>
+<h3>كتابة Operator= يدوياً</h3><div class="codebox"><div class="code-head"><span>صيغة شائعة وآمنة للأعضاء البسيطة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CVector {
+public:
+    int x, y;
+
+    CVector&amp; operator=(const CVector&amp; param) {
+        if (this != &amp;param) { // فحص self-assignment
+            x = param.x;
+            y = param.y;
+        }
+        return *this;
+    }
+};</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>الجزء</th><th>المعنى</th></tr></thead><tbody><tr><td class="ltr">operator=</td><td>اسم دالة تحميل معامل الإسناد.</td></tr><tr><td class="ltr">const CVector&amp; param</td><td>استقبال الكائن المصدر بالمرجع الثابت لتجنب نسخة إضافية ومنع تعديله.</td></tr><tr><td class="ltr">x = param.x</td><td>نسخ قيمة x من المصدر.</td></tr><tr><td class="ltr">return *this</td><td>إرجاع الكائن الحالي بالمرجع حتى يمكن ربط عمليات الإسناد.</td></tr></tbody></table></div>
+<h3>ليش نرجع *this؟</h3><p>للسماح بعمليات إسناد متتالية مثل:</p><div class="codebox"><div class="code-head"><span>Chained assignment</span><button class="copy-btn">نسخ الكود</button></div><pre><code>a = b = c;</code></pre></div><p>يتم إسناد c إلى b أولاً، ثم نتيجة الإسناد (مرجع إلى b) إلى a.</p>
+<div class="callout warning"><strong>فرق مهم بالامتحان:</strong><br><span class="inline-code">CVector b = a;</span> عند إنشاء b لأول مرة: Copy Constructor.<br><span class="inline-code">b = a;</span> بعد أن يكون b موجوداً: Assignment Operator.</div>
+`,quiz:[['متى نستخدم Assignment Operator؟',['لإنشاء Class جديد فقط','لإسناد بيانات Object موجود إلى Object موجود','لحذف Object'],1,'الإسناد يحدث بين كائنين موجودين.'],['أي تعبير غالباً يستدعي Copy Constructor؟',['CVector b = a; عند تعريف b','b = a; بعد تعريف b مسبقاً','b.area()'],0,'تهيئة كائن جديد من كائن آخر تستدعي Copy Constructor.'],['ماذا تعني return *this؟',['إرجاع عنوان الكلاس كنص','إرجاع الكائن الحالي نفسه','حذف الكائن الحالي'],1,'*this هو الكائن الحالي، ويعاد هنا بالمرجع.']],cards:[['Assignment Operator','ينسخ بيانات Object موجود إلى Object موجود آخر.'],['operator=','اسم الدالة التي تحمل معامل الإسناد.'],['return *this','إرجاع الكائن الحالي بالمرجع غالباً.'],['Copy vs Assignment','إنشاء كائن جديد مقابل إسناد إلى كائن موجود.']]},
+{id:'static',title:'Static Members',subtitle:'الأعضاء المشتركة بين جميع Objects داخل الكلاس.',html:`
+<h3>الفكرة الأساسية</h3><p>إذا عرّفنا متغيراً عادياً داخل الكلاس، فكل Object يملك نسخته الخاصة منه. أما إذا استخدمنا الكلمة <span class="inline-code">static</span>، فالمتغير يكون نسخة واحدة مشتركة بين جميع Objects التابعة لنفس الكلاس.</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">Static members are class members shared by all objects of the same class.</div><div class="ar">الأعضاء الثابتة هي أعضاء مشتركة بين جميع كائنات الكلاس نفسه.</div></div>
+<h3>Static Data Member</h3><p>متغير Static لا يُنسخ لكل Object؛ الكل يتعامل مع نفس المتغير المشترك.</p><div class="codebox"><div class="code-head"><span>مثال عدّ الكائنات من المحاضرة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class CDummy {
+public:
+    static int n;
+    CDummy() { n++; }
+    ~CDummy() { n--; }
+};
+
+int CDummy::n = 0; // تعريف وتهيئة static member خارج الكلاس
+
+int main() {
+    CDummy a;
+    CDummy b[5];
+
+    cout &lt;&lt; CDummy::n &lt;&lt; endl; // 6
+    return 0;
+}</code></pre></div>
+<h4>نحسب الناتج خطوة بخطوة</h4><ol class="steps"><li><b>البداية:</b> <span class="inline-code">n = 0</span>.</li><li><b>إنشاء a:</b> Constructor ينفذ n++، فتصبح n = 1.</li><li><b>إنشاء b[5]:</b> تنشأ خمسة Objects، ويعمل Constructor خمس مرات، فتصبح n = 6.</li><li><b>الطباعة:</b> الناتج 6.</li></ol>
+<p>إذا حُذف Object، يعمل Destructor وينفذ n--. مثال المحاضرة يستخدم ذلك لعدّ الكائنات الموجودة حالياً.</p>
+<h3>تعريف Static Member خارج الكلاس</h3><div class="codebox"><div class="code-head"><span>الصيغة</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class CDummy {
+public:
+    static int n;
+};
+
+int CDummy::n = 0;</code></pre></div>
+<p>السطر <span class="inline-code">int CDummy::n = 0;</span> يعرّف المتغير المشترك خارج الكلاس ويهيئه.</p>
+<h3>شلون نوصل للـ Static Member؟</h3><div class="codebox"><div class="code-head"><span>الوصول باسم الكلاس أو Object</span><button class="copy-btn">نسخ الكود</button></div><pre><code>cout &lt;&lt; CDummy::n; // واضح ومفضل
+cout &lt;&lt; a.n;       // ممكن أيضاً إذا كان الوصول مسموحاً</code></pre></div>
+<h3>Static Member Functions</h3><p>هي دوال معلنة بالكلمة static. يمكن استدعاؤها باسم الكلاس مباشرة، وتستطيع الوصول مباشرة إلى الأعضاء الثابتة فقط، ولا تملك Pointer اسمه this.</p><div class="codebox"><div class="code-head"><span>مثال</span><button class="copy-btn">نسخ الكود</button></div><pre><code>class Counter {
+public:
+    static int count;
+
+    static void display() {
+        cout &lt;&lt; count;
+    }
+};
+
+int Counter::count = 0;
+
+// الاستدعاء:
+Counter::display();</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Static</th><th>Non-static</th></tr></thead><tbody><tr><td>متغير واحد مشترك للكلاس</td><td>نسخة مستقلة لكل Object</td></tr><tr><td>يمكن الوصول إليه باسم Class</td><td>عادةً نصل إليه عبر Object</td></tr><tr><td>Static function لا تملك this</td><td>Member function العادية تملك this</td></tr></tbody></table></div>
+`,quiz:[['كم نسخة من static data member توجد لكل Class؟',['نسخة لكل Object','نسخة مشتركة واحدة','نسختان دائماً'],1,'المتغير static مشترك بين جميع Objects من الكلاس نفسه.'],['إذا أنشأنا a واحدة و b[5]، وConstructor ينفذ n++ من صفر، ما قيمة n؟',['5','6','7'],1,'واحد + خمسة = ستة كائنات.'],['كيف نعرّف static member خارج الكلاس؟',['int ClassName::member = value;','static ClassName.member();','ClassName-&gt;member;'],0,'يُستخدم اسم الكلاس مع Scope Resolution Operator ::.'],['هل Static Member Function تملك this؟',['نعم','لا','فقط إذا كانت public'],1,'الدالة static لا ترتبط بكائن معين.']],cards:[['Static Members','أعضاء مشتركة بين جميع Objects من الكلاس نفسه.'],['Static Data Member','متغير واحد مشترك بين الكائنات.'],['ClassName::member','الوصول إلى static member باستخدام اسم الكلاس.'],['Static Function','دالة يمكن استدعاؤها باسم الكلاس ولا تملك this.']]},
+{id:'friend',title:'Friend Functions',subtitle:'كيف تمنح دالة خارجية صلاحية الوصول إلى private وprotected؟',html:`
+<h3>المشكلة: Private Members</h3><p>الأعضاء التي تكون <span class="inline-code">private</span> لا يمكن الوصول إليها مباشرة من دالة خارجية عادية. لكن أحياناً نحتاج دالة خارج الكلاس أن تتعامل مع هذه الأعضاء. هنا نستخدم كلمة <span class="inline-code">friend</span> لمنحها هذا الامتياز.</p>
+<div class="definition"><div class="label">تعريف للحفظ · English</div><div class="en">A friend function is a non-member function that is allowed to access the private and protected members of a class.</div><div class="ar">الدالة الصديقة هي دالة ليست عضواً في الكلاس، لكنها تُمنح صلاحية الوصول إلى أعضائه الخاصة والمحمية.</div></div>
+<h3>مثال المحاضرة: duplicate</h3><div class="codebox"><div class="code-head"><span>Friend function مع Rectangle</span><button class="copy-btn">نسخ الكود</button></div><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class CRectangle {
+    int width, height; // private by default
+public:
+    void set_values(int a, int b) {
+        width = a;
+        height = b;
+    }
+
+    int area() {
+        return width * height;
+    }
+
+    friend CRectangle duplicate(CRectangle);
+};
+
+CRectangle duplicate(CRectangle param) {
+    CRectangle rect;
+    rect.width = param.width * 2;
+    rect.height = param.height * 2;
+    return rect;
+}
+
+int main() {
+    CRectangle rect, rectb;
+    rect.set_values(2, 3);
+    rectb = duplicate(rect);
+    cout &lt;&lt; rectb.area(); // 24
+    return 0;
+}</code></pre></div>
+<h4>ليش الدالة قدرت توصل إلى width وheight؟</h4><ol class="steps"><li><b>الإعلان داخل الكلاس:</b> كتبنا <span class="inline-code">friend CRectangle duplicate(CRectangle);</span>.</li><li><b>الدالة خارج الكلاس:</b> عرّفنا duplicate خارج تعريف CRectangle بشكل طبيعي.</li><li><b>الوصول:</b> رغم أنها خارج الكلاس، صار مسموحاً لها الوصول إلى width وheight لأننا أعلناها Friend.</li></ol>
+<h3>حساب ناتج المثال</h3><p>القيم الأصلية: width = 2 وheight = 3. الدالة تضاعف كل قيمة، فتصير الأبعاد 4 و6. المساحة = 4 × 6 = 24.</p>
+<div class="callout warning"><strong>نقطة امتحانية مهمة:</strong> Friend Function ليست Member Function. لذلك نستدعيها هكذا <span class="inline-code">duplicate(rect)</span>، وليس <span class="inline-code">rect.duplicate()</span>.</div>
+<h3>خصائص Friend Function</h3><ul><li>تُعلن داخل الكلاس باستخدام الكلمة <span class="inline-code">friend</span>.</li><li>هي ليست عضواً في الكلاس، حتى لو كان إعلانها داخل الكلاس.</li><li>يمكنها الوصول إلى private وprotected للأعضاء التي منحتها الصداقة.</li><li>تُستدعى كدالة عادية، ولا تستخدم this الخاص بأعضاء الكلاس.</li><li>الصداقة لا تُمنح تلقائياً لكل الدوال؛ يجب إعلان الدالة المطلوبة.</li></ul>
+`,quiz:[['هل Friend Function هي Member Function؟',['نعم','لا','تصبح عضواً إذا كانت public'],1,'هي دالة غير عضو، لكنها تمتلك صلاحية وصول خاصة.'],['ما الكلمة المستخدمة لإعلان الدالة الصديقة؟',['static','friend','private'],1,'نكتب friend داخل تعريف الكلاس.'],['كيف نستدعي duplicate إذا كانت Friend Function؟',['rect.duplicate()','duplicate(rect)','rect-&gt;duplicate()'],1,'تُستدعى كدالة عادية لأنها ليست عضواً في الكلاس.'],['لماذا أمكن الوصول إلى width الخاص؟',['لأن width public','لأن الدالة معلنة friend','لأن كل الدوال الخارجية تستطيع الوصول'],1,'إعلان friend يمنح الدالة صلاحية الوصول.']],cards:[['Friend Function','دالة غير عضو يُسمح لها بالوصول إلى private وprotected.'],['friend','كلمة تُستخدم داخل الكلاس لمنح الصداقة لدالة أو كلاس.'],['استدعاء Friend','تُستدعى كدالة عادية مثل duplicate(rect).'],['مهم','Friend لا تعني أن الدالة أصبحت Member Function.']]}
+];
+
+const nav = document.getElementById('lessonNav');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const toast = document.getElementById('toast');
+let currentId='intro', activeTab='explain', flashIndex=0, flashDeck=[];
+let completed = JSON.parse(localStorage.getItem('cppStudyCompleted')||'[]');
+const $ = id => document.getElementById(id);
+function buildNav(){nav.innerHTML='';lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='nav-item';b.dataset.id=l.id;b.innerHTML=`<span class="nav-num">${i+1}</span><span>${l.title}</span><span style="margin-right:auto;color:var(--accent);font-size:12px">${completed.includes(l.id)?'✓':''}</span>`;nav.appendChild(b)});}
+buildNav();
+function setActiveNav(id){document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.id===id));}
+function updateProgress(){const n=completed.length,p=Math.round(n/lessons.length*100);$('progressText').textContent=p+'%';$('progressFill').style.width=p+'%';$('progressDetail').textContent=`أكملت ${n} من ${lessons.length} دروس.`;buildNav();}
+function showIntro(){currentId='intro';setActiveNav('intro');$('crumb').textContent='الرئيسية / خريطة الدراسة';$('lessonKicker').textContent='خريطة الدراسة';$('lessonTitle').textContent='أهلاً بك في دفتر C++';$('lessonSubtitle').textContent='ابدأ بالترتيب أو افتح الموضوع الذي تحتاجه.';$('completeBtn').style.display='none';$('tabs').style.display='none';$('lessonFooter').style.display='none';$('explainPane').classList.add('active');$('quizPane').classList.remove('active');$('cardsPane').classList.remove('active');$('notesPane').classList.remove('active');$('explainPane').innerHTML=`<h3>خريطة المواضيع</h3><p class="lead">هذه الصفحة تجمع المواضيع التي درسناها من محاضرات Classes في C++، مرتبة بتسلسل يساعدك على الفهم.</p><div class="summary-list">${lessons.map((l,i)=>`<div class="summary-row"><b>${i+1}. ${l.title}</b><span>${l.subtitle}</span><button class="soft-btn" style="margin-right:auto;padding:4px 10px" onclick="openLesson('${l.id}')">ابدأ</button></div>`).join('')}</div><div class="callout"><strong>طريقة دراسة مقترحة:</strong> اقرأ الشرح، جرّب فهم الكود سطراً سطراً، حل الاختبار بدون الرجوع للشرح، ثم راجع بطاقات المصطلحات. سجّل الدرس مكتملاً حتى يتحدث شريط التقدم.</div><div class="grid2"><div class="mini-card"><h4>📘 شرح واضح</h4><p>المفهوم أولاً، وبعده مثال صغير ثم مثال كامل.</p></div><div class="mini-card"><h4>🧠 اختبارات</h4><p>أسئلة اختيار من متعدد مع تصحيح فوري وسبب الإجابة.</p></div><div class="mini-card"><h4>🗂 بطاقات</h4><p>راجع التعريفات والرموز بسرعة قبل الامتحان.</p></div><div class="mini-card"><h4>✍️ ملاحظاتك</h4><p>اكتب ملاحظاتك لكل درس وستبقى محفوظة على نفس الجهاز.</p></div></div>`;}
+function renderQuiz(lesson){$('quizPane').innerHTML=`<h3>اختبر فهمك</h3><p class="muted">اختَر إجابة لكل سؤال. راح يظهر التصحيح والسبب مباشرة.</p>${lesson.quiz.map((q,i)=>`<div class="quiz-item" data-q="${i}"><p class="quiz-q">${i+1}. ${q[0]}</p><div class="options">${q[1].map((op,j)=>`<button class="option" data-answer="${j}">${String.fromCharCode(65+j)}. ${op}</button>`).join('')}</div><div class="feedback"></div></div>`).join('')}<div class="quiz-score" id="quizScore">جاوب عن الأسئلة حتى تشوف نتيجتك.</div><button class="soft-btn" id="retryQuiz">إعادة الاختبار</button>`;
+$('quizPane').querySelectorAll('.quiz-item').forEach(item=>{item.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{if(item.dataset.answered)return;item.dataset.answered='1';const i=+item.dataset.q,q=lesson.quiz[i],chosen=+btn.dataset.answer;item.querySelectorAll('.option').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});if(chosen!==q[2])btn.classList.add('wrong');item.querySelector('.feedback').textContent=(chosen===q[2]?'إجابة صحيحة. ':'مو صحيح. ')+q[3];const done=$('quizPane').querySelectorAll('.quiz-item[data-answered="1"]').length;const correct=[...$('quizPane').querySelectorAll('.quiz-item')].filter((el,idx)=>el.querySelector('.option.correct')&&el.querySelector('.option.correct').dataset.answer==lesson.quiz[idx][2]).length;$('quizScore').textContent=`نتيجتك الحالية: ${correct} من ${lesson.quiz.length} · أجبت عن ${done} من ${lesson.quiz.length}.`;}))});$('retryQuiz').addEventListener('click',()=>renderQuiz(lesson));}
+function renderCards(lesson){flashDeck=lesson.cards;flashIndex=0;drawFlash();}
+function drawFlash(){const card=flashDeck[flashIndex];$('cardsPane').innerHTML=`<h3>بطاقات المراجعة</h3><p class="muted" style="text-align:center">فكّر بالإجابة، ثم اضغط البطاقة حتى تقلبها.</p><div class="flash-wrap"><div class="flashcard" id="flashcard"><div class="flash-inner"><div class="flash-face"><small>السؤال / المصطلح</small><strong>${card[0]}</strong><span class="muted" style="font-size:11px;margin-top:12px">اضغط لإظهار الجواب</span></div><div class="flash-face flash-back"><small>الجواب</small><strong>${card[1]}</strong></div></div></div><div class="flash-actions"><button id="flashPrev">السابق</button><span class="flash-counter">${flashIndex+1} / ${flashDeck.length}</span><button id="flashNext">التالي</button></div></div>`;$('flashcard').addEventListener('click',e=>e.currentTarget.classList.toggle('flipped'));$('flashPrev').addEventListener('click',()=>{flashIndex=(flashIndex-1+flashDeck.length)%flashDeck.length;drawFlash()});$('flashNext').addEventListener('click',()=>{flashIndex=(flashIndex+1)%flashDeck.length;drawFlash()});}
+function renderNotes(lesson){const key='cppNote_'+lesson.id;$('notesPane').innerHTML=`<h3>ملاحظاتك الخاصة</h3><p class="muted">اكتب أي نقطة تريد تراجعها لاحقاً. الملاحظات تُحفظ تلقائياً في متصفح هذا الجهاز.</p><textarea class="notes" id="noteArea" placeholder="مثلاً: أراجع الفرق بين Copy Constructor و Assignment Operator..."></textarea><div class="note-status" id="noteStatus">الحفظ تلقائي.</div>`;const area=$('noteArea');area.value=localStorage.getItem(key)||'';let timer;area.addEventListener('input',()=>{ $('noteStatus').textContent='جارٍ حفظ الملاحظة...';clearTimeout(timer);timer=setTimeout(()=>{localStorage.setItem(key,area.value);$('noteStatus').textContent='تم حفظ الملاحظة على هذا الجهاز.'},300)});}
+function openLesson(id){const lesson=lessons.find(x=>x.id===id);if(!lesson)return;currentId=id;activeTab='explain';setActiveNav(id);$('crumb').textContent='المواضيع / '+lesson.title;$('lessonKicker').textContent=`الدرس ${lessons.indexOf(lesson)+1} من ${lessons.length}`;$('lessonTitle').textContent=lesson.title;$('lessonSubtitle').textContent=lesson.subtitle;$('explainPane').innerHTML=lesson.html;$('tabs').style.display='flex';$('lessonFooter').style.display='flex';$('completeBtn').style.display='inline-block';$('completeBtn').classList.toggle('done',completed.includes(id));$('completeBtn').textContent=completed.includes(id)?'✓ مكتمل — اضغط لإلغاء':'✓ علّمت الدرس كمكتمل';renderQuiz(lesson);renderCards(lesson);renderNotes(lesson);switchTab('explain');$('prevBtn').disabled=lessons.indexOf(lesson)===0;$('nextBtn').disabled=lessons.indexOf(lesson)===lessons.length-1;const index=lessons.indexOf(lesson);$('prevBtn').textContent=index===0?'بداية الدروس':'→ '+lessons[index-1].title;$('nextBtn').textContent=index===lessons.length-1?'نهاية الدروس':lessons[index+1].title+' ←';window.scrollTo({top:0,behavior:'smooth'});closeMenu();}
+function switchTab(tab){activeTab=tab;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['explain','quiz','cards','notes'].forEach(t=>$(t+'Pane').classList.toggle('active',t===tab));}
+function showSummary(){currentId='summary';setActiveNav('summary');$('crumb').textContent='المراجعة / ملخص قبل الامتحان';$('lessonKicker').textContent='مراجعة شاملة';$('lessonTitle').textContent='ملخص قبل الامتحان';$('lessonSubtitle').textContent='أهم التعريفات والفروقات التي مرّت معنا.';$('tabs').style.display='none';$('completeBtn').style.display='none';$('lessonFooter').style.display='none';['explainPane','quizPane','cardsPane','notesPane'].forEach(x=>$(x).classList.remove('active'));$('explainPane').classList.add('active');$('explainPane').innerHTML=`<h3>التعريفات الأساسية</h3><div class="summary-list">${[
+['Constructor','A special member function that is called automatically when an object is created.'],['Constructor Overloading','Defining multiple constructors in one class with different parameter lists.'],['Pointer to Class','A pointer that stores the address of an object of a class.'],['Operator Overloading','Allows operators to perform operations with objects of user-defined classes.'],['this','A pointer to the object whose non-static member function is being executed.'],['Assignment Operator','Assigns the data of one existing object to another existing object.'],['Static Members','Class members shared by all objects of the same class.'],['Friend Function','A non-member function allowed to access private and protected class members.'],['Struct','A user-defined type whose members are public by default.'],['Union','A type whose data members share the same memory location.']].map(x=>`<div class="summary-row"><b>${x[0]}</b><span dir="ltr" style="text-align:left">${x[1]}</span></div>`).join('')}</div><h3>فروقات لا تنساها</h3><div class="table-wrap"><table><thead><tr><th>المقارنة</th><th>الأول</th><th>الثاني</th></tr></thead><tbody><tr><td>Object / Pointer</td><td class="ltr">object.member</td><td class="ltr">pointer-&gt;member</td></tr><tr><td>class / struct</td><td>Private افتراضياً</td><td>Public افتراضياً</td></tr><tr><td>this / *this</td><td>Pointer (عنوان)</td><td>الكائن الحالي</td></tr><tr><td>Copy / Assignment</td><td>ينشئ Object جديداً</td><td>يسند إلى Object موجود</td></tr><tr><td>Static / non-static data</td><td>نسخة مشتركة</td><td>نسخة لكل Object</td></tr><tr><td>Friend / Member function</td><td>ليست عضواً في الكلاس</td><td>عضو داخل الكلاس</td></tr></tbody></table></div><h3>أرقام ومخرجات لازم تعرف تحسبها</h3><div class="callout"><b>CVector:</b> جمع (3,1) + (1,2) يعطي (4,3).<br><b>Rectangle:</b> العرض 4 والارتفاع 6، المساحة 24.<br><b>Static counter:</b> كائن واحد + مصفوفة من 5 كائنات = 6 استدعاءات للـ Constructor.</div>`;window.scrollTo({top:0,behavior:'smooth'});closeMenu();}
+function showGlossary(){currentId='glossary';setActiveNav('glossary');$('crumb').textContent='المراجعة / قاموس المصطلحات';$('lessonKicker').textContent='قاموس سريع';$('lessonTitle').textContent='قاموس مصطلحات C++';$('lessonSubtitle').textContent='مصطلحات إنكليزية ومعناها بالعربي.';$('tabs').style.display='none';$('completeBtn').style.display='none';$('lessonFooter').style.display='none';['explainPane','quizPane','cardsPane','notesPane'].forEach(x=>$(x).classList.remove('active'));$('explainPane').classList.add('active');const words=[['Class','كلاس / قالب لتعريف نوع يحتوي بيانات ودوال.'],['Object','كائن منشأ من Class.'],['Member','عضو داخل Class؛ قد يكون متغيراً أو دالة.'],['Parameter','متغير ضمن تعريف الدالة يستقبل قيمة.'],['Argument','القيمة التي نمررها عند استدعاء الدالة.'],['Pointer','مؤشر يخزن عنواناً في الذاكرة.'],['Reference','اسم مستعار لمتغير أو كائن موجود.'],['Constructor','دالة خاصة لتهيئة الكائن عند إنشائه.'],['Destructor','دالة تُستدعى عند تدمير الكائن.'],['Overloading','استخدام الاسم نفسه مع قوائم معاملات مختلفة أو تحميل Operator.'],['Private','متاح من داخل الكلاس وأصدقائه.'],['Public','متاح وفق قواعد الوصول من خارج الكلاس.'],['Protected','متاح للكلاس وأصنافه المشتقة وأصدقائه.'],['Static','عضو مشترك مرتبط بالكلاس.'],['Friend','صداقة تمنح دالة أو كلاس وصولاً خاصاً.'],['Scope Resolution ::','عامل تحديد النطاق، مثل ClassName::member.'],['Dynamic Memory','ذاكرة تُحجز أثناء التنفيذ باستخدام new وتُحرر باستخدام delete.'],['Member Function','دالة معرفة كعضو في الكلاس.'],['Global Function','دالة عادية معرفة خارج الكلاس وليست عضواً فيه.']];$('explainPane').innerHTML=`<div class="search-wrap" style="max-width:none;margin-bottom:16px"><span class="search-icon">⌕</span><input id="glossarySearch" placeholder="ابحث داخل القاموس..."></div><div class="summary-list" id="glossaryList">${words.map(w=>`<div class="summary-row glossary-row"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div>`;$('glossarySearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.glossary-row').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'flex':'none')});window.scrollTo({top:0,behavior:'smooth'});closeMenu();}
+function toastMsg(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1700)}
+function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show')}
+nav.addEventListener('click',e=>{const b=e.target.closest('.nav-item');if(b)openLesson(b.dataset.id)});
+document.querySelector('.sidebar').addEventListener('click',e=>{const b=e.target.closest('.nav-item');if(!b)return;if(b.dataset.id==='summary')showSummary();if(b.dataset.id==='glossary')showGlossary();if(b.dataset.id==='intro')showIntro()});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab-btn');if(b)switchTab(b.dataset.tab)});
+$('completeBtn').addEventListener('click',()=>{if(!lessons.some(l=>l.id===currentId))return;if(completed.includes(currentId))completed=completed.filter(x=>x!==currentId);else completed.push(currentId);localStorage.setItem('cppStudyCompleted',JSON.stringify(completed));updateProgress();$('completeBtn').classList.toggle('done',completed.includes(currentId));$('completeBtn').textContent=completed.includes(currentId)?'✓ مكتمل — اضغط لإلغاء':'✓ علّمت الدرس كمكتمل';toastMsg(completed.includes(currentId)?'تم تسجيل الدرس كمكتمل':'تم إلغاء إكمال الدرس')});
+$('prevBtn').addEventListener('click',()=>{const i=lessons.findIndex(l=>l.id===currentId);if(i>0)openLesson(lessons[i-1].id)});$('nextBtn').addEventListener('click',()=>{const i=lessons.findIndex(l=>l.id===currentId);if(i<lessons.length-1)openLesson(lessons[i+1].id)});
+document.addEventListener('click',e=>{const btn=e.target.closest('.copy-btn');if(!btn)return;const code=btn.closest('.codebox').querySelector('code').innerText;navigator.clipboard?.writeText(code).then(()=>toastMsg('تم نسخ الكود')).catch(()=>toastMsg('تعذر النسخ؛ حدّد الكود وانسخه'))});
+$('menuBtn').addEventListener('click',()=>{sidebar.classList.toggle('open');overlay.classList.toggle('show')});overlay.addEventListener('click',closeMenu);
+$('themeBtn').addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';localStorage.setItem('cppStudyTheme',light?'light':'dark');$('themeBtn').textContent=light?'☾':'☼'});
+if(localStorage.getItem('cppStudyTheme')==='light'){document.documentElement.dataset.theme='light';$('themeBtn').textContent='☾'}
+let fontSize=16;$('fontUp').addEventListener('click',()=>{fontSize=Math.min(20,fontSize+1);document.documentElement.style.setProperty('--font',fontSize+'px')});$('fontDown').addEventListener('click',()=>{fontSize=Math.max(13,fontSize-1);document.documentElement.style.setProperty('--font',fontSize+'px')});$('printBtn').addEventListener('click',()=>window.print());
+$('resetProgress').addEventListener('click',()=>{if(confirm('هل تريد إعادة ضبط الدروس المكتملة؟ لن تُحذف ملاحظاتك.')){completed=[];localStorage.setItem('cppStudyCompleted','[]');updateProgress();if(lessons.some(l=>l.id===currentId))openLesson(currentId);toastMsg('تمت إعادة ضبط التقدم')}});
+$('searchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(!q){document.querySelectorAll('#lessonNav .nav-item').forEach(b=>b.style.display='flex');return}let found=0;lessons.forEach(l=>{const b=document.querySelector(`#lessonNav [data-id="${l.id}"]`);const match=(l.title+' '+l.subtitle+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q);b.style.display=match?'flex':'none';if(match)found++});if(found===1){const match=lessons.find(l=>(l.title+' '+l.subtitle+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q));/* لا نفتح الدرس تلقائياً حتى لا ينقطع البحث */}});
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim().toLowerCase();const m=lessons.find(l=>(l.title+' '+l.subtitle+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q));if(m)openLesson(m.id)}});
+updateProgress();showIntro();
+</script>
+</body>
+</html>
